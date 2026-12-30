@@ -52,7 +52,57 @@ function configureLink(el, url, message, options={}) {
     el.addEventListener("click", e => { e.preventDefault(); notify(message); });
   }
 }
-$$("[data-cv]").forEach(el => configureLink(el, portfolioData.cv, "My CV will be available here soon.", {download:true}));
+// CV opens in a themed preview. Downloading is a separate, explicit action.
+const cvDialog = $("#cv-dialog");
+const cvPreview = $("#cv-preview");
+let cvReturnFocus = null;
+function openCV(trigger) {
+  cvReturnFocus = trigger;
+  const hasCV = typeof portfolioData.cv === "string" && portfolioData.cv.trim() !== "";
+  $("#cv-empty").hidden = hasCV;
+  $("#cv-document").hidden = !hasCV;
+  cvPreview.replaceChildren();
+  if (hasCV) {
+    $("#cv-download").href = portfolioData.cv;
+    $("#cv-open-pdf").href = portfolioData.cv;
+    // Optional rendered pages provide a reliable in-page preview on mobile Safari.
+    const pages = Array.isArray(portfolioData.cvPages) ? portfolioData.cvPages : [];
+    if (pages.length) {
+      pages.forEach((src, index) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "Anjani Rathnayake — CV page " + (index + 1);
+        img.loading = index === 0 ? "eager" : "lazy";
+        img.className = "cv-page";
+        cvPreview.append(img);
+      });
+    } else {
+      const frame = document.createElement("iframe");
+      frame.src = portfolioData.cv;
+      frame.title = "Anjani Rathnayake — CV preview";
+      cvPreview.append(frame);
+    }
+  } else {
+    $("#cv-download").removeAttribute("href");
+    $("#cv-open-pdf").removeAttribute("href");
+  }
+  cvDialog.showModal();
+  cvDialog.scrollTop = 0;
+}
+$$("[data-cv]").forEach(el => el.addEventListener("click", event => {
+  event.preventDefault();
+  openCV(el);
+}));
+$("#close-cv-dialog").addEventListener("click", () => cvDialog.close());
+cvDialog.addEventListener("click", event => {
+  if (event.target !== cvDialog) return;
+  const rect = cvDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) cvDialog.close();
+});
+cvDialog.addEventListener("close", () => {
+  cvPreview.replaceChildren();
+  cvReturnFocus?.focus();
+});
 $$("[data-social]").forEach(el => configureLink(el, portfolioData.social[el.dataset.social], "This social profile will be linked soon.", {external:true}));
 const email = $("[data-email]");
 configureLink(email, portfolioData.email ? "mailto:" + portfolioData.email : "", "My email address will be added here soon.");

@@ -532,3 +532,168 @@ body::before {
   z-index: 2;
 }
 .video-project-cover { border-radius: 7px 7px 0 0; }
+
+/* Mobile-only control colours: prevent iOS's default grey button appearance. */
+@media (max-width: 760px) {
+  .menu-toggle, .filter, .project-open, .video-text-button,
+  .video-icon-button, .video-tile, .video-project-cover,
+  .project-dialog .dialog-top button, .hero-actions .btn {
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--sans);
+  }
+  .menu-toggle {
+    background: #21181f;
+    border-color: #e8bdca66;
+    color: var(--pink);
+    border-radius: 8px;
+  }
+  .menu-toggle span { background: var(--pink); }
+  .menu-toggle[aria-expanded="true"] {
+    background: #e8bdca;
+    border-color: #e8bdca;
+  }
+  .menu-toggle[aria-expanded="true"] span { background: #201920; }
+  .filter {
+    border: 1px solid #e8bdca55;
+    background: #1b151c;
+    color: var(--pink);
+  }
+  .filter.active, .filter[aria-pressed="true"] {
+    background: var(--pink);
+    color: #201920;
+    border-color: var(--pink);
+  }
+  .project-open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #211820;
+    color: var(--pink);
+    border: 1px solid #e8bdca50;
+    border-radius: 7px;
+    padding: 9px 13px;
+    text-decoration: none;
+    min-height: 40px;
+  }
+  .project-open:active, .video-text-button:active {
+    background: var(--pink);
+    color: #211820;
+  }
+  .video-text-button {
+    background: #211820;
+    color: var(--pink);
+    border-color: #e8bdca50;
+    min-height: 36px;
+    text-decoration: none;
+  }
+  .video-dialog .dialog-top .video-icon-button,
+  .project-dialog .dialog-top button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: var(--pink);
+    background: #211820;
+    border: 1px solid #e8bdca50;
+    border-radius: 50%;
+  }
+  .video-dialog .dialog-top .video-icon-button:active,
+  .project-dialog .dialog-top button:active {
+    background: var(--pink);
+    color: #211820;
+  }
+  .video-tile {
+    background: #1c151e;
+    color: var(--ink);
+    border-color: #e8bdca40;
+  }
+  .video-play-icon {
+    background: #211820d9;
+    color: var(--pink);
+    border-color: #e8bdca80;
+  }
+  .creative-pages button:disabled,
+  .creative-pages button:disabled:hover {
+    background: #1a141b;
+    color: #d09daf;
+    border-color: #e8bdca25;
+    opacity: .55;
+  }
+  .hero-actions .secondary { color: var(--pink); border-color: #e8bdca66; background: #211820; }
+  .hero-actions .primary { background: var(--pink); color: #231a21; }
+  .project-open:focus-visible, .video-text-button:focus-visible,
+  .video-icon-button:focus-visible, .menu-toggle:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 3px;
+  }
+}
+
+/* CV: preview first, then download from inside the dialog. */
+.hero-actions button[data-cv] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+.hero-actions button[data-cv]:hover { background: #241d23; border-color: var(--pink); }
+.cv-dialog { width: min(850px, calc(100% - 32px)); }
+.cv-empty {
+  padding: 24px 18px;
+  background: #19151c;
+  border: 1px solid #e8bdca24;
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+}
+.cv-dialog [hidden] { display: none !important; }
+.cv-preview {
+  background: #0e0c11;
+  border: 1px solid #e8bdca25;
+  border-radius: 11px;
+  padding: 8px;
+  max-height: 59vh;
+  max-height: 59dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.cv-preview iframe {
+  display: block;
+  width: 100%;
+  height: 54vh;
+  height: 54dvh;
+  border: 0;
+  border-radius: 6px;
+  background: #151219;
+}
+.cv-page {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  border-radius: 5px;
+  margin: 0 auto 8px;
+}
+.cv-page:last-child { margin-bottom: 0; }
+.cv-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+.cv-actions .btn { border-radius: 8px; }
+@media (max-width: 760px) {
+  .hero-actions button[data-cv] {
+    background: #211820;
+    border-color: #e8bdca66;
+    color: var(--pink);
+  }
+  .cv-preview { padding: 5px; }
+  .cv-actions { justify-content: space-between; }
+  .cv-actions .btn { padding: 10px 14px; min-height: 38px; font-size: 12px; gap: 10px; }
+}

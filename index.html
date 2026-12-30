@@ -82,7 +82,7 @@
     <p class="intro">I explore the intersection of technology and creativity, bringing ideas to life through digital experiences, visual storytelling and meaningful content.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#work">Explore my portfolio <span aria-hidden="true">↗</span></a>
-      <a class="btn secondary" data-cv href="#contact">Download CV <span aria-hidden="true">↓</span></a>
+      <button class="btn secondary" data-cv type="button" aria-haspopup="dialog">View CV <span aria-hidden="true">↗</span></button>
     </div>
     <div class="hero-location"><span class="location-dot"></span> University of Moratuwa <span class="separator"></span> Sri Lanka</div>
   </div>
@@ -201,6 +201,23 @@
     <h3 id="creative-title"></h3>
     <p id="creative-label" class="creative-label"></p>
     <a id="creative-pdf" class="video-text-button creative-pdf-link" target="_blank" rel="noopener noreferrer" hidden>Open full PDF ↗</a>
+  </div>
+</dialog>
+<dialog id="cv-dialog" class="video-dialog cv-dialog" aria-labelledby="cv-dialog-title">
+  <div class="dialog-top">
+    <div>
+      <p class="eyebrow">CURRICULUM VITAE</p>
+      <h2 id="cv-dialog-title">Anjani Rathnayake</h2>
+    </div>
+    <button type="button" id="close-cv-dialog" class="video-icon-button" aria-label="Close CV preview">×</button>
+  </div>
+  <p id="cv-empty" class="cv-empty">My CV will be available here soon.</p>
+  <div id="cv-document" hidden>
+    <div id="cv-preview" class="cv-preview" aria-label="CV preview"></div>
+    <div class="cv-actions">
+      <a id="cv-open-pdf" class="video-text-button" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+      <a id="cv-download" class="btn primary" download="Anjani_Rathnayake_CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
+    </div>
   </div>
 </dialog>
 <div class="toast" role="status" aria-live="polite"></div>
