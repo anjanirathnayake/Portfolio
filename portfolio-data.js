@@ -1,7 +1,8 @@
 // Personalise your website here. Empty strings are intentional placeholders.
-// To enable your CV, place the PDF in assets/ and enter its relative path below.
+// CV preview pages are rendered from the PDF for reliable display on mobile.
 const portfolioData = {
-  cv: "", // "assets/Anjani_Rathnayake_CV.pdf"
+  cv: "assets/cv/Anjani_Rathnayake_CV.pdf",
+  cvPages: ["assets/cv/cv-page-1.png"],
   email: "anjanirathnayake25@gmail.com",
   social: {
     linkedin: "https://www.linkedin.com/in/anjani-rathnayake-000940336/",

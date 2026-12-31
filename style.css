@@ -305,7 +305,7 @@ body::before {
   .ambient-motion--side-left,.ambient-motion--side-right { transform: none !important; transition: none !important; }
 }
 
-/* Internship card: clean heading without a placeholder company logo. */
+/* Industry experience card: clean heading without a placeholder company logo. */
 .experience-top { justify-content: flex-start; margin-bottom: 14px; }
 
 /* VIDEO PORTFOLIO — quiet, rounded editorial quick view */
